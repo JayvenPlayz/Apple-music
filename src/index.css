@@ -1,0 +1,640 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'DM Sans', sans-serif;
+    --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, monospace;
+    --apple-red: #FA2D48;
+    --apple-red-hover: #E0203B;
+  }
+
+  html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.022em;
+  }
+}
+
+/* =========================================================
+   AUTHENTIC iOS 26/27 LIQUID GLASS MATERIAL SYSTEM
+   Key difference from frosted blur:
+   1. Ultra-clear optical transparency (album art stays vivid)
+   2. Real SVG feDisplacementMap lensing refraction
+   3. Directional prismatic specular rim (bright top-left, soft bottom-right)
+   4. Soft inner bounce light + minimal milky haze
+   ========================================================= */
+@layer components {
+  .liquid-glass {
+    position: relative;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.22) 48%,
+      rgba(244, 246, 252, 0.30) 100%
+    );
+    backdrop-filter: blur(22px) saturate(210%) brightness(1.06);
+    -webkit-backdrop-filter: blur(22px) saturate(210%) brightness(1.05);
+    transform: translateZ(0);
+    box-shadow:
+      0 12px 32px -6px rgba(0, 0, 0, 0.14),
+      0 2px 6px -1px rgba(0, 0, 0, 0.06),
+      inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.85),
+      inset 0 -0.5px 0.5px 0 rgba(0, 0, 0, 0.08),
+      inset 1px 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset -1px 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.22) 32%,
+      rgba(255, 255, 255, 0.06) 55%,
+      rgba(210, 232, 255, 0.38) 84%,
+      rgba(255, 255, 255, 0.65) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  .dark .liquid-glass {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.13) 0%,
+      rgba(28, 28, 34, 0.28) 52%,
+      rgba(18, 18, 22, 0.34) 100%
+    );
+    box-shadow:
+      0 18px 44px -8px rgba(0, 0, 0, 0.62),
+      0 4px 12px -2px rgba(0, 0, 0, 0.36),
+      inset 0 1px 0.75px 0 rgba(255, 255, 255, 0.42),
+      inset 0 -0.75px 0.75px 0 rgba(255, 255, 255, 0.12),
+      inset 1px 0 1.5px 0 rgba(255, 255, 255, 0.16),
+      inset -1px 0 1.5px 0 rgba(190, 220, 255, 0.12);
+  }
+
+  .dark .liquid-glass::before {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.52) 0%,
+      rgba(255, 255, 255, 0.10) 30%,
+      rgba(255, 255, 255, 0.03) 56%,
+      rgba(185, 222, 255, 0.22) 82%,
+      rgba(255, 255, 255, 0.36) 100%
+    );
+  }
+
+  /* Detached Circular Search Orb with stronger spherical rim */
+  .liquid-glass-orb {
+    position: relative;
+    background: radial-gradient(
+      120% 120% at 28% 22%,
+      rgba(255, 255, 255, 0.52) 0%,
+      rgba(255, 255, 255, 0.18) 54%,
+      rgba(235, 240, 252, 0.32) 100%
+    );
+    backdrop-filter: blur(20px) saturate(215%) brightness(1.08);
+    -webkit-backdrop-filter: blur(20px) saturate(215%) brightness(1.06);
+    transform: translateZ(0);
+    box-shadow:
+      0 12px 28px -6px rgba(0, 0, 0, 0.15),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+      inset 0 -1.5px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  .liquid-glass-orb::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.18) 40%,
+      rgba(200, 228, 255, 0.48) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  .dark .liquid-glass-orb {
+    background: radial-gradient(
+      120% 120% at 28% 22%,
+      rgba(255, 255, 255, 0.20) 0%,
+      rgba(30, 30, 38, 0.30) 58%,
+      rgba(20, 20, 26, 0.38) 100%
+    );
+    box-shadow:
+      0 14px 34px -6px rgba(0, 0, 0, 0.65),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.48),
+      inset 0 -1px 2px rgba(255, 255, 255, 0.12);
+  }
+
+  .dark .liquid-glass-orb::before {
+    background: linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(255, 255, 255, 0.08) 44%,
+      rgba(190, 225, 255, 0.32) 100%
+    );
+  }
+
+  /* Sliding Active Liquid Glass Refractive Droplet Lens */
+  .liquid-glass-active-lens {
+    position: relative;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(255, 255, 255, 0.48) 55%,
+      rgba(232, 236, 245, 0.62) 100%
+    );
+    backdrop-filter: blur(12px) saturate(195%) brightness(1.06);
+    -webkit-backdrop-filter: blur(12px) saturate(195%);
+    transform: translateZ(0);
+    box-shadow:
+      0 4px 14px rgba(0, 0, 0, 0.08),
+      inset 0 1.5px 1px rgba(255, 255, 255, 1),
+      inset 0 -1px 1.5px rgba(0, 0, 0, 0.06);
+  }
+
+  .liquid-glass-active-lens::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 255, 255, 0.3) 45%,
+      rgba(255, 255, 255, 0.75) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .dark .liquid-glass-active-lens {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.09) 55%,
+      rgba(255, 255, 255, 0.16) 100%
+    );
+    box-shadow:
+      0 6px 18px rgba(0, 0, 0, 0.36),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.56),
+      inset 0 -1px 1.5px rgba(255, 255, 255, 0.12);
+  }
+
+  .dark .liquid-glass-active-lens::before {
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.65) 0%,
+      rgba(255, 255, 255, 0.08) 45%,
+      rgba(195, 228, 255, 0.35) 100%
+    );
+  }
+
+  /* Lifted droplet state while dragging thumb across tabs */
+  .liquid-glass-active-lens-lifted {
+    box-shadow:
+      0 10px 26px rgba(0, 0, 0, 0.22),
+      inset 0 2px 1.5px rgba(255, 255, 255, 0.85),
+      inset 0 -1.5px 2px rgba(255, 255, 255, 0.25);
+  }
+
+  /* Glass modal sheet surface (slightly more opaque for dense reading legibility) */
+  .liquid-glass-sheet {
+    position: relative;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(246, 246, 250, 0.80) 100%
+    );
+    backdrop-filter: blur(44px) saturate(210%);
+    -webkit-backdrop-filter: blur(44px) saturate(210%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 24px 60px -12px rgba(0, 0, 0, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  .dark .liquid-glass-sheet {
+    background: linear-gradient(
+      180deg,
+      rgba(42, 42, 48, 0.78) 0%,
+      rgba(22, 22, 26, 0.84) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      0 24px 60px -12px rgba(0, 0, 0, 0.75),
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.28);
+  }
+}
+
+.liquid-glass-dark-control {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.liquid-glass-dark-control:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.30) 0%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+}
+
+/* iPhone 16/17 Pro Natural Titanium Bezel */
+.iphone-chassis {
+  background: linear-gradient(
+    145deg,
+    #d9d8d3 0%,
+    #9f9e9a 18%,
+    #cecdc8 42%,
+    #7e7d79 72%,
+    #b9b8b3 100%
+  );
+  box-shadow:
+    0 40px 95px -20px rgba(0, 0, 0, 0.78),
+    0 12px 32px -8px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.6),
+    inset 0 0 0 3.5px rgba(32, 32, 36, 0.92);
+}
+
+/* Spring physics */
+.apple-spring {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-lens-spring {
+  transition:
+    transform 460ms cubic-bezier(0.28, 1.28, 0.36, 1),
+    opacity 200ms ease;
+}
+
+/* Signature iOS 26/27 Search Orb <-> Dock <-> Scroll-Minimized Morph Spring (zero overshoot collision) */
+.liquid-morph-bar {
+  transition:
+    left 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    right 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease;
+}
+
+.liquid-morph-mini {
+  transition:
+    left 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    right 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+
+.liquid-morph-fade {
+  transition:
+    opacity 180ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Specular refraction glint when switching tabs */
+@keyframes liquidGlassShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-24deg);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(230%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.animate-glass-shimmer {
+  animation: liquidGlassShimmer 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes liquidLensGelPulse {
+  0% {
+    transform: scaleX(1) scaleY(1);
+  }
+  32% {
+    transform: scaleX(1.22) scaleY(0.88);
+  }
+  66% {
+    transform: scaleX(0.95) scaleY(1.06);
+  }
+  100% {
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+.animate-lens-gel {
+  animation: liquidLensGelPulse 460ms cubic-bezier(0.28, 1.22, 0.36, 1);
+}
+
+/* GPU-composited Liquid Glass tab content transition */
+@keyframes liquidTabEnter {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(0, 6px, 0) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-liquid-tab {
+  animation: liquidTabEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Now Playing fluid morph entrance (expands out of rounded capsule geometry) */
+@keyframes sheetSlideUp {
+  0% {
+    transform: translate3d(0, 62%, 0) scale(0.92);
+    border-radius: 46px;
+    opacity: 0.72;
+  }
+  58% {
+    transform: translate3d(0, -0.5%, 0) scale(1.004);
+    border-radius: 18px;
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    border-radius: 0px;
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 480ms cubic-bezier(0.22, 1.08, 0.36, 1) forwards;
+  transform-origin: center bottom;
+}
+
+/* Track crossfade when skipping songs in Now Playing */
+@keyframes npTrackFade {
+  0% {
+    opacity: 0.35;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-np-track {
+  animation: npTrackFade 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Multi-stop Progressive Edge Blur Mask for Reference Full-Bleed Artwork */
+.np-artwork-melt {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.90) 62%,
+    rgba(0, 0, 0, 0.62) 74%,
+    rgba(0, 0, 0, 0.28) 86%,
+    rgba(0, 0, 0, 0.06) 95%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 50%,
+    rgba(0, 0, 0, 0.90) 62%,
+    rgba(0, 0, 0, 0.62) 74%,
+    rgba(0, 0, 0, 0.28) 86%,
+    rgba(0, 0, 0, 0.06) 95%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.np-blur-band-soft {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.28) 26%,
+    rgba(0, 0, 0, 0.85) 68%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.28) 26%,
+    rgba(0, 0, 0, 0.85) 68%,
+    rgba(0, 0, 0, 1) 100%
+  );
+}
+
+/* Soft glowing word fill for Apple Music Sing lyrics */
+.sing-word-glow {
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.38);
+}
+
+/* Progressive edge masks for Apple Music Lyrics scroll container */
+.lyrics-scroll-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 12%,
+    rgba(0, 0, 0, 1) 84%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 12%,
+    rgba(0, 0, 0, 1) 84%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Progressive Top Header Scroll Glass Blur (behind status bar / Dynamic Island) */
+.ios-top-scroll-blur {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.92) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.92) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Progressive Bottom Edge Blur behind Liquid Glass Dock */
+.ios-bottom-scroll-blur {
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  -webkit-mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.6) 52%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.6) 52%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Apple Music Living Canvas Ambient Orbs */
+@keyframes floatOrbA {
+  0% { transform: translate3d(-6%, -4%, 0) scale(1); }
+  50% { transform: translate3d(8%, 6%, 0) scale(1.12); }
+  100% { transform: translate3d(-6%, -4%, 0) scale(1); }
+}
+
+@keyframes floatOrbB {
+  0% { transform: translate3d(8%, 6%, 0) scale(1.06); }
+  50% { transform: translate3d(-8%, -6%, 0) scale(0.94); }
+  100% { transform: translate3d(8%, 6%, 0) scale(1.06); }
+}
+
+.ambient-orb-a {
+  animation: floatOrbA 24s ease-in-out infinite;
+  will-change: transform;
+}
+.ambient-orb-b {
+  animation: floatOrbB 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Apple Music Sing 3-dot instrumental breathing pulse */
+@keyframes singDotPulse {
+  0%, 100% { transform: scale(0.86); opacity: 0.32; }
+  50% { transform: scale(1.12); opacity: 0.96; }
+}
+.sing-dot-1 { animation: singDotPulse 1.5s ease-in-out 0s infinite; }
+.sing-dot-2 { animation: singDotPulse 1.5s ease-in-out 0.25s infinite; }
+.sing-dot-3 { animation: singDotPulse 1.5s ease-in-out 0.5s infinite; }
+
+/* Equalizer bars */
+@keyframes eqBar {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar-1 {
+  animation: eqBar 0.72s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.eq-bar-2 {
+  animation: eqBar 0.56s ease-in-out 0.16s infinite;
+  transform-origin: bottom;
+}
+.eq-bar-3 {
+  animation: eqBar 0.84s ease-in-out 0.3s infinite;
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb-a,
+  .ambient-orb-b,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3,
+  .sing-dot-1,
+  .sing-dot-2,
+  .sing-dot-3,
+  .animate-glass-shimmer,
+  .animate-lens-gel,
+  .animate-liquid-tab,
+  .animate-sheet-up {
+    animation: none !important;
+  }
+}
+
+/* Clean knobless Apple Music range slider */
+input[type="range"].apple-scrub {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].apple-scrub:focus {
+  outline: none;
+}
+input[type="range"].apple-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: transparent;
+}
+input[type="range"].apple-scrub::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  display: none;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Sonora Music",
+  "description": "Apple Music iOS 27 Liquid Glass music streaming player with full-length playback, live global radio, and time-synced lyrics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
